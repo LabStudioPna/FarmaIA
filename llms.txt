@@ -1,0 +1,15 @@
+# FarmaIA
+
+> Asistente de farmacia con IA para Argentina: cálculo de copagos por obra social (OSDE, PAMI, etc.), interacciones medicamentosas, alergias, trazabilidad ANMAT y comparador de genéricos.
+
+Desarrollado por LABStudio.pna (Paraná, Entre Ríos, Argentina).
+
+## Páginas principales
+- Landing: https://labstudiopna.github.io/FarmaIA/
+- Aplicación / Agente: https://labstudiopna.github.io/FarmaIA/agente-farmacia.html
+- Guía Completa: https://labstudiopna.github.io/FarmaIA/guia-completa.html
+- Términos y Privacidad: https://labstudiopna.github.io/FarmaIA/terminos.html
+
+## Contacto
+- Email: labstudio.pna@gmail.com
+- Web estudio: https://labstudiopna.github.io/
