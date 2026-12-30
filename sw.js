@@ -1,4 +1,4 @@
-const CACHE_NAME = "farmaia-pwa-v1";
+const CACHE_NAME = "farmaia-pwa-v1-pwa-hardened-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const CORE_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) => Promise.allSettled(CORE_ASSETS.map((u) => cache.add(u).catch(() => {})))).catch(() => {})
   );
   self.skipWaiting();
 });

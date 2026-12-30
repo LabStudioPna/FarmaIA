@@ -7,17 +7,29 @@
 
   const CFG = {"name": "FarmaIA", "accent": "#0D9488", "accent2": "#0F766E", "wa": "https://wa.me/5493435344597?text=Hola%2C%20necesito%20ayuda%20con%20FarmaIA", "welcome": "¡Hola! Soy el Agente 24/7 de FarmaIA. Preguntame sobre copagos por obra social, interacciones medicamentosas, trazabilidad ANMAT o instalación de la App.", "chips": ["Cálculo de copagos", "Interacciones y alergias", "Trazabilidad ANMAT", "¿Cómo instalo la App?"], "fallback": "Podés abrir el Agente Farmacéutico, revisar la Guía Completa o escribirnos por WhatsApp (+54 9 3435 344597) o a labstudio.pna@gmail.com.", "kb": [{"k": ["copago", "obra social", "osde", "pami", "cobertura", "receta"], "a": "FarmaIA calcula el copago exacto por obra social y prepaga (OSDE, PAMI, IOMA, IOSPER y más) y permite validar recetas desde foto o texto en mostrador."}, {"k": ["interaccion", "alergia", "duplicidad", "generico", "vademecum"], "a": "Detecta interacciones medicamentosas, alergias cruzadas y duplicidad terapéutica al instante, además de comparar genéricos por monodroga."}, {"k": ["anmat", "trazabilidad", "stock", "producto"], "a": "Incluye soporte de consultas de trazabilidad ANMAT y vademécum. Como asistente clínico de mostrador no reemplaza tu sistema de facturación ni el inventario de droguería."}, {"k": ["instalar", "app", "pwa", "celular", "android", "iphone"], "a": "Tocá '📲 App' arriba en este chat para instalar FarmaIA en tu celular o mostrador y validar recetas sacándoles foto."}, {"k": ["precio", "plan", "gratis", "prueba", "contacto", "mail"], "a": "Podés empezar la prueba desde el Agente Farmacéutico o consultarnos por WhatsApp (+54 9 3435 344597) y labstudio.pna@gmail.com."}]};
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-  let deferredPrompt = null;
+  const isIOS = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.MSStream;
+  let deferredPrompt = window.__labDeferredPrompt || null;
 
   // 1. Service Worker (PWA)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
     });
   }
 
-  window.addEventListener("beforeinstallprompt", (e) => {
+  
+  window.addEventListener("lab-pwa-ready", () => {
+    if (window.__labDeferredPrompt) {
+      deferredPrompt = window.__labDeferredPrompt;
+      document.querySelectorAll("[data-install-pwa], #landingInstallPwaBtn, #installPwaBtn, #appInstallPwaBtn, #campoPwaBtn").forEach((b) => {
+        if (b) b.style.display = "inline-flex";
+      });
+    }
+  });
+  if (window.__labDeferredPrompt) {
+    deferredPrompt = window.__labDeferredPrompt;
+  }
+window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
     document.querySelectorAll("[data-install-pwa], #landingInstallPwaBtn, #installPwaBtn").forEach((b) => {
